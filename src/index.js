@@ -1,25 +1,14 @@
 import TodoItem from "./classes/todoItem.js";
-
+import Project from "./classes/projects.js";
+import "./styles/main.css";
 
 const item = new TodoItem("workout", "do workout in the morning", "6 am", "high");
 
+const tasks = new Project("projects 1");
 
-item.addNote("One");
-item.addNote("two");
-item.addNote("three");
+const createProject = function() {
 
-
-item.addCheckItem("One");
-item.addCheckItem("two");
-item.addCheckItem("three");
-
-
-
-console.log(item);
-
-
-item.delNote("two");
-
-item.delCheckItem("185a2eeb-43c8-4acc-bd1c-71a4af99ff71");
-
-console.log(item);
+}
+/**
+ * Get parent id and del the item
+ */
