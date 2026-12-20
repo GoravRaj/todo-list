@@ -1,40 +1,10 @@
-class TodoItem {
-    constructor(title, desc, duedate, priority) {
-        this.id = Date.now().toString();
+export default class TodoItem {
+    constructor(title, dueDate, desc, priority, dateCreated) {
+        this.id = crypto.randomUUID();
         this.title = title;
+        this._dateCreated = dateCreated;
+        this.dueDate = dueDate;
         this.desc = desc;
-        this.duedate = duedate;
         this.priority = priority;
-        this.notes = {};
-        this.checklist = {};
     }
-
-    addNote(note) {
-        const id = crypto.randomUUID();
-        this.notes[id] = {
-            id: id,
-            text: note,
-        };
-    }
-
-    delNote(id) {
-        delete this.notes[id];
-    }
-
-    addCheckItem(item) {
-        const id = crypto.randomUUID();
-        this.checklist[id] = {
-            id: id,
-            text: item,
-            completed: false
-        };
-    }
-
-    delCheckItem(id) {
-        delete this.checklist[id];
-    }
-
 }
-
-
-export default TodoItem;

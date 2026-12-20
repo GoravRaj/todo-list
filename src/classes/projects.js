@@ -1,20 +1,15 @@
-class Project {
+export default class Project {
     constructor(name) {
-        this.id = Date.now().toString();
+        this.id = crypto.randomUUID();
         this.name = name;
-        this.todos = {}; 
+        this.todos = {};
     }
 
-
-    addTodo(todo) {
-        this.todos[todo.id] = todo;
+    addTodo(item) {
+        this.todos[item.id] = item;
     }
 
     delTodo(id) {
         delete this.todos[id];
     }
-
-
 }
-
-export default Project;
