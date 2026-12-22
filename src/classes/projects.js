@@ -1,7 +1,7 @@
 export default class Project {
-    constructor(name) {
+    constructor(title) {
         this.id = crypto.randomUUID();
-        this.name = name;
+        this.title = title;
         this.todos = {};
     }
 
@@ -11,5 +11,14 @@ export default class Project {
 
     delTodo(id) {
         delete this.todos[id];
+    }
+
+    
+    toggleTodo(projectId, todoId) {
+        
+    }
+
+    editTodo(todoId, info) {
+
     }
 }

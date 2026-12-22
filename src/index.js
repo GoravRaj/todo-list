@@ -1,14 +1,13 @@
-import { ManageProjects } from "./classes/manageProjects.js";
-import {ProjectsUI} from "./components/projectsUI.js";
+import { ProjectUI, TodoUi } from "./components/projectsUI.js";
+import ManageProjects from "./classes/manageProjects.js";
 import "./styles/main.css";
+
+
+
+
 
 const firstProj = ManageProjects.makeProject("first");
 const secondProj = ManageProjects.makeProject("second");
-
-
-const projectForm = document.getElementById("add-project-form");
-const projectTitle = document.getElementById("project-title");
-
 
 const todosItems = [
     {
@@ -44,21 +43,29 @@ ManageProjects.createTodo(firstProj, todosItems[1]);
 ManageProjects.createTodo(secondProj, todosItems[2]);
 ManageProjects.createTodo(secondProj, todosItems[3]);
 
+ProjectUI.init();
+
+const thirdProj = ManageProjects.makeProject("third");
+
+
+
+ProjectUI.updateProjectLI(thirdProj);
 
 
 
 
 
-projectForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    ManageProjects.makeProject(projectTitle.value);
-    projectTitle.value = "";
-    ProjectsUI.renderList();
-});
+
+// projectForm.addEventListener("submit", (e) => {
+//     e.preventDefault();
+//     ManageProjects.makeProject(projectTitle.value);
+//     projectTitle.value = "";
+//     ProjectsUI.renderList();
+// });
 
 
 
-ProjectsUI.renderList();
+// ProjectsUI.renderList();
 
 
-console.log(ManageProjects.getAllProjects());
+// console.log(ManageProjects.getAllProjects());

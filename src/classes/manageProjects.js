@@ -1,15 +1,15 @@
 import Project from "./projects.js";
 import TodoItem from "./todoItem.js";
 
-export const ManageProjects = (
+const ManageProjects = (
     function() {
-        
+
         const PROJECTS = {};
 
         const makeProject = function(title) {
             const project = new Project(title);
             PROJECTS[project.id] = project;
-            return project.id;
+            return structuredClone(project);
         }
 
         const getAllProjects = function() {
@@ -25,22 +25,38 @@ export const ManageProjects = (
         }
 
         const delProject = function(id) {
-            delete PROJECTS[id].todos;
             delete PROJECTS[id];
         }
 
         const createTodo = function(projectId, todoInfo) {
-            const today = new Date().toLocaleDateString(); 
+            if (!PROJECTS[projectId]) return;
+            const today = Date.now();
             const todo = new TodoItem(todoInfo.title, todoInfo.dueDate, todoInfo.desc, todoInfo.priority, today);
             PROJECTS[projectId].addTodo(todo);
             return todo.id;
         }
 
         const rmTodo = function(projectId, todoId) {
+            if (!PROJECTS[projectId]) return;
             PROJECTS[projectId].delTodo(todoId);
         }
 
+        const toggleTodo = function(projectId, todoId) {
+            if (!PROJECTS[projectId]) return;
+            PROJECTS[projectId].toggleTodo(todoId);
+        }
 
-        return { makeProject, getProjectKeys, createTodo, getProject, delProject, rmTodo, getAllProjects }
+        const editTodo = function(projectId, todoId, info) {
+            if (!PROJECTS[projectId]) return;
+            PROJECTS[projectId].editTodo(todoId, info);
+        }
+
+        return {
+            makeProject, getProjectKeys, getProject, getAllProjects, delProject,
+            createTodo, rmTodo, toggleTodo, editTodo
+        };
     }
 )();
+
+
+export default ManageProjects;
