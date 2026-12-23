@@ -38,10 +38,11 @@ const todosItems = [
 ];
 
 
-ManageProjects.createTodo(firstProj, todosItems[0]);
-ManageProjects.createTodo(firstProj, todosItems[1]);
-ManageProjects.createTodo(secondProj, todosItems[2]);
-ManageProjects.createTodo(secondProj, todosItems[3]);
+
+ManageProjects.createTodo(firstProj.id, todosItems[0]);
+ManageProjects.createTodo(firstProj.id, todosItems[1]);
+ManageProjects.createTodo(secondProj.id, todosItems[2]);
+ManageProjects.createTodo(secondProj.id, todosItems[3]);
 
 ProjectUI.init();
 

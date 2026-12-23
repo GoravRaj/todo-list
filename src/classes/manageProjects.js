@@ -13,7 +13,7 @@ const ManageProjects = (
         }
 
         const getAllProjects = function() {
-            return PROJECTS;
+            return structuredClone(PROJECTS);
         }
 
         const getProjectKeys = function() {
@@ -21,7 +21,7 @@ const ManageProjects = (
         }
 
         const getProject = function(id) {
-            return PROJECTS[id];
+            return structuredClone(PROJECTS[id]);
         }
 
         const delProject = function(id) {
@@ -51,9 +51,14 @@ const ManageProjects = (
             PROJECTS[projectId].editTodo(todoId, info);
         }
 
+        const getTodos = function(projectId) {
+            if(!PROJECTS[projectId]) return;
+            return  structuredClone(PROJECTS[projectId].todos);
+        }
+
         return {
             makeProject, getProjectKeys, getProject, getAllProjects, delProject,
-            createTodo, rmTodo, toggleTodo, editTodo
+            createTodo, rmTodo, toggleTodo, editTodo, getTodos
         };
     }
 )();
