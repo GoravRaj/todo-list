@@ -59,8 +59,8 @@ export const ProjectUI = (
             listItem.addEventListener("click", (e) => {
                 if(e.target.id == project.id) {
                     currentProject = project.id;
-                    TodoUi.renderTodos(project.todos);
-                    
+                    const todos = ManageProjects.getTodos(currentProject);
+                    TodoUi.renderTodos(todos);
                 }
             });
 
@@ -108,7 +108,25 @@ export const TodoUi = (
         const addTodoForm = document.getElementById("todo-form");
 
         addTodoForm.addEventListener("submit", (e) => {
-            
+            e.preventDefault();
+            // Get form data
+            const formData = new FormData(addTodoForm);
+            const todoInfo = Object.fromEntries(formData.entries());
+            const currentProject = ProjectUI.getCurrentProject();
+            console.log(todoInfo);
+            const id = ManageProjects.createTodo(currentProject, todoInfo);
+            todoInfo.id = id;
+            makeTodoItem(todoInfo);
+            updateTodoCount(currentProject);
+            addTodoForm.reset();
+            console.log(ManageProjects.getTodos(currentProject));
+        }); 
+
+        const updateTodoHeading = function(heading) {
+            todoHeading.innerText = heading;
+        }
+        addTodoBtn.addEventListener("click", () => {
+            // Make popup appear: change class from hidden to active
         }); 
 
         const renderTodos = function(todos) {

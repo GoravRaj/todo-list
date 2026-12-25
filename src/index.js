@@ -51,22 +51,3 @@ const thirdProj = ManageProjects.makeProject("third");
 
 
 ProjectUI.updateProjectLI(thirdProj);
-
-
-
-
-
-
-// projectForm.addEventListener("submit", (e) => {
-//     e.preventDefault();
-//     ManageProjects.makeProject(projectTitle.value);
-//     projectTitle.value = "";
-//     ProjectsUI.renderList();
-// });
-
-
-
-// ProjectsUI.renderList();
-
-
-// console.log(ManageProjects.getAllProjects());

@@ -1,15 +1,178 @@
+/* Reset & Base */
 * {
-    padding: 0;
-    margin: 0;
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f4f5f7;
+    color: #222;
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+/* Main Two-Column Layout */
 #content {
-    width: 100%;
     display: flex;
-    flex-direction: row;
+    gap: 2rem;
+    align-items: flex-start;
 }
 
-#projects-container, #todos-container {
-    width: 50%;
+#projects-container,
+#todos-container {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#projects-container {
+    flex: 1;
+}
+
+#todos-container {
+    flex: 2;
+}
+
+/* Lists & Items */
+ul {
+    list-style: none;
+    margin-bottom: 1rem;
+}
+
+#projects-list li,
+#todos-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem;
+    border-bottom: 1px solid #eee;
+}
+
+#projects-list li {
+    cursor: pointer;
+}
+
+#projects-list li:hover {
+    background-color: #f9f9f9;
+}
+
+#projects-list li span:first-child,
+.todo-title {
+    flex: 1;
+}
+
+.todo-due-date {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Buttons & Inputs */
+button {
+    cursor: pointer;
+    padding: 0.4rem 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 0.85rem;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Delete ('X') & Ghost Buttons */
+#projects-list button,
+.todo-del-btn {
+    background-color: #ef4444;
+    padding: 0.25rem 0.5rem;
+}
+
+#projects-list button:hover,
+.todo-del-btn:hover {
+    background-color: #dc2626;
+}
+
+.btn.ghost,
+.todo-edit-btn {
+    background-color: #e5e7eb;
+    color: #333;
+}
+
+.btn.ghost:hover,
+.todo-edit-btn:hover {
+    background-color: #d1d5db;
+}
+
+input[type="text"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+#add-project-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+#add-todo-btn {
+    margin-bottom: 1rem;
+}
+
+/* Utility & Popup Modal */
+.hidden {
+    display: none !important;
+}
+
+#popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#todo-form {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#todo-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+#todo-form .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
 }
