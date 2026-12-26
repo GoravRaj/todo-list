@@ -10,7 +10,20 @@ export default class TodoItem {
     }
 
     editInfo(title, dueDate, desc, priority) {
-
+        this.title = title ? title : this.title;
+        this.dueDate = dueDate ? dueDate : this.dueDate;
+        this.desc = desc ? desc : this.desc;
+        this.priority = priority ? priority : this.priority;
     }
+
+    getStatus() {
+        return this._compeleted;
+    }
+
+    isCompleted() {
+        this._compeleted = !this._compeleted;
+        return this._compeleted;
+    }
+
 
 }

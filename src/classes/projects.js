@@ -13,12 +13,16 @@ export default class Project {
         delete this.todos[id];
     }
 
-    
-    toggleTodo(projectId, todoId) {
+    // getTodoCount() {
         
+    //     return completedTodos.length;
+    // }
+    
+    toggleTodo(todoId) {
+        this.todos[todoId].isCompleted();
     }
 
     editTodo(todoId, info) {
-
+        this.todos[todoId].editInfo(info.title, info.dueDate, info.desc, info.priority);
     }
 }

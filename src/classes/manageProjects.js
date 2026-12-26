@@ -49,16 +49,29 @@ const ManageProjects = (
         const editTodo = function(projectId, todoId, info) {
             if (!PROJECTS[projectId]) return;
             PROJECTS[projectId].editTodo(todoId, info);
+            return structuredClone(PROJECTS[projectId].todos[todoId]);
         }
 
         const getTodos = function(projectId) {
             if(!PROJECTS[projectId]) return;
-            return  structuredClone(PROJECTS[projectId].todos);
+            return  PROJECTS[projectId].todos;
+        }
+
+        const getCompletedTodos = function(projectId) {
+            const TODOS = PROJECTS[projectId].todos;
+            let completedTodos = [];
+            for (const todo of Object.values(TODOS)) {
+                if(!todo.getStatus()) {
+                    completedTodos.push(todo.id);
+                }
+            
+            }
+            return completedTodos.length;
         }
 
         return {
             makeProject, getProjectKeys, getProject, getAllProjects, delProject,
-            createTodo, rmTodo, toggleTodo, editTodo, getTodos
+            createTodo, rmTodo, toggleTodo, editTodo, getTodos, getCompletedTodos
         };
     }
 )();

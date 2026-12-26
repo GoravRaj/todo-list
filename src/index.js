@@ -5,49 +5,7 @@ import "./styles/main.css";
 
 
 
-
-const firstProj = ManageProjects.makeProject("first");
-const secondProj = ManageProjects.makeProject("second");
-
-const todosItems = [
-    {
-        title: "One for first",
-        dueDate: Date.now(),
-        desc: "hahahah",
-        priority: "High",
-    },
-    {
-        title: "second for first",
-        dueDate: Date.now(),
-        desc: "hahahah",
-        priority: "low",
-    },
-    {
-        title: "One for Second",
-        dueDate: Date.now(),
-        desc: "hahahah",
-        priority: "High",
-    },
-    {
-        title: "second for Second",
-        dueDate: Date.now(),
-        desc: "hahahah",
-        priority: "low",
-    },
-
-];
-
-
-
-ManageProjects.createTodo(firstProj.id, todosItems[0]);
-ManageProjects.createTodo(firstProj.id, todosItems[1]);
-ManageProjects.createTodo(secondProj.id, todosItems[2]);
-ManageProjects.createTodo(secondProj.id, todosItems[3]);
+const defaultProject = ManageProjects.makeProject("Inbox");
 
 ProjectUI.init();
 
-const thirdProj = ManageProjects.makeProject("third");
-
-
-
-ProjectUI.updateProjectLI(thirdProj);
